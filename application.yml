@@ -1,0 +1,40 @@
+# Lavalink v4 config for Zyn Music on Railway.
+# The password is overridden by the Railway variable LAVALINK_SERVER_PASSWORD (set it there!).
+server:
+  port: 2333
+  address: "::"            # listen on IPv4 + IPv6 so Railway private networking works
+
+lavalink:
+  server:
+    password: "youshallnotpass"
+    sources:
+      youtube: false       # the built-in YouTube source is deprecated; use the plugin below
+      soundcloud: true
+      bandcamp: true
+      twitch: true
+      vimeo: true
+      http: true
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    playerUpdateInterval: 5
+    gc-warnings: true
+
+  # --- YouTube support (OPTIONAL, add after the basic setup works) ---------------------
+  # 1. Open https://github.com/lavalink-devs/youtube-source/releases and copy the newest version number.
+  # 2. Remove the "#" at the start of the 3 lines below and replace PLUGIN_VERSION with that number.
+  # plugins:
+  #   - dependency: "dev.lavalink.youtube:youtube-plugin:PLUGIN_VERSION"
+  #     snapshot: false
+
+# 3. Also remove the "#" from this block (needed for the plugin above):
+# plugins:
+#   youtube:
+#     enabled: true
+#     allowSearch: true
+#     clients: [MUSIC, ANDROID_VR, WEB, WEBEMBEDDED]
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO
