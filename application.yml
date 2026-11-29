@@ -1,23 +1,26 @@
 server:
   port: 2333
-  address: "::"       # listen on IPv6 + IPv4 so Railway's private network can reach it
+  address: "::"
 
 lavalink:
   plugins:
+    # Snapshot commit recommended by the YouTube-source issue discussion.
+    # If this snapshot still fails, use the currently verified upstream snapshot
+    # rather than blindly changing to an unpinned/latest build.
     - dependency: "dev.lavalink.youtube:youtube-plugin:f45bbb7aebfcbc1c553769e04af6cd43afa8b7c3"
-      repository: "https://maven.lavalink.dev/snapshots"
       snapshot: true
+
   server:
-    # Uses the LAVALINK_SERVER_PASSWORD variable from Railway (falls back to the default if unset)
     password: "${LAVALINK_SERVER_PASSWORD:youshallnotpass}"
     sources:
-      youtube: false      # built-in source disabled; the plugin replaces it
+      youtube: false # YouTube-source plugin handles YouTube instead
       bandcamp: true
       soundcloud: true
       twitch: true
       vimeo: true
       http: true
       local: false
+
     bufferDurationMs: 400
     frameBufferDurationMs: 5000
     opusEncodingQuality: 10
@@ -36,23 +39,24 @@ plugins:
     allowSearch: true
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
-    # Clients are tried in order. TV and TVHTML5EMBEDDED are the OAuth-capable ones, so they go first.
+
+    # Keep clients that were already configured in the user's original file.
+    # TV is omitted for now because the log showed TVHTML5 signature extraction failure.
     clients:
-      - TV
       - MUSIC
+      - ANDROID_VR
       - WEB
       - WEBEMBEDDED
-      - ANDROID_VR
-    # FIRST RUN: leave YOUTUBE_REFRESH_TOKEN unset and YOUTUBE_SKIP_OAUTH_INIT unset (defaults to false).
-    # Watch the LAVALINK service logs for the google.com/device link + code, sign in with a
-    # throwaway Google account, then set in Railway:
-    #   YOUTUBE_REFRESH_TOKEN=<token printed in the logs>
-    #   YOUTUBE_SKIP_OAUTH_INIT=true
-    # and redeploy. The token never lives in this (public) repo.
+
+    # Remote deciphering service; third-party endpoint, not self-hosted.
+    remoteCipher:
+      url: "https://cipher.lavalink-harmonix.me/"
+      userAgent: "ZynMusic-Lavalink"
+
     oauth:
       enabled: true
       refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
-      skipInitialization: ${YOUTUBE_SKIP_OAUTH_INIT:false}
+      skipInitialization: true
 
 metrics:
   prometheus:
@@ -69,14 +73,13 @@ logging:
   level:
     root: INFO
     lavalink: INFO
-    dev.lavalink.youtube.http.YoutubeOauth2Handler: INFO   # shows the OAuth device code
   request:
     enabled: true
     includeClientInfo: true
     includeHeaders: false
-    includeQueryString: true
-    includePayload: true
-    maxPayloadLength: 10000
+    includeQueryString: false
+    includePayload: false
+    maxPayloadLength: 1000
   logback:
     rollingpolicy:
       max-file-size: 1GB
