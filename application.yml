@@ -40,7 +40,6 @@ plugins:
     # Clients are tried in order. TV and TVHTML5EMBEDDED are the OAuth-capable ones, so they go first.
     clients:
       - TV
-      - TVHTML5EMBEDDED
       - MUSIC
       - WEB
       - WEBEMBEDDED
