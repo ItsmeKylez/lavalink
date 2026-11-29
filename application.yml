@@ -37,12 +37,12 @@ plugins:
     allowSearch: true
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
-    clients:
+      clients:
       - MUSIC
       - WEB
       - WEBEMBEDDED
       - ANDROID_VR
-      - TVHTML5EMBEDDED
+      - TV
     # OAuth helps a lot on datacenter/hosting IPs. On first start, watch the logs:
     # it prints a Google device-login link and code. Sign in with a THROWAWAY
     # Google account (not your main one), then paste the refresh token it prints
