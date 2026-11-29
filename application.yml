@@ -1,0 +1,87 @@
+server:
+  port: 2333          # must match the port in your bot's Lavalink config
+  address: 0.0.0.0
+
+lavalink:
+  plugins:
+    # Check https://github.com/lavalink-devs/youtube-source/releases for the newest tag
+    # and replace the version below if a newer one exists.
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+      snapshot: false
+
+  server:
+    password: "CHANGE_ME_TO_A_STRONG_PASSWORD"   # must match your bot's Lavalink password
+    sources:
+      youtube: false      # disable the old built-in source (required)
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      http: true
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: LOW
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    youtubePlaylistLoadLimit: 6
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+    gc-warnings: true
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    clients:
+      - MUSIC
+      - WEB
+      - WEBEMBEDDED
+      - ANDROID_VR
+      - TVHTML5EMBEDDED
+    # OAuth helps a lot on datacenter/hosting IPs. On first start, watch the logs:
+    # it prints a Google device-login link and code. Sign in with a THROWAWAY
+    # Google account (not your main one), then paste the refresh token it prints
+    # into refreshToken below and restart.
+    oauth:
+      enabled: true
+      # refreshToken: "paste-token-here"
+      # skipInitialization: true   # uncomment after you've set refreshToken
+    # Optional, further anti-bot measures (see the plugin README):
+    # pot:
+    #   token: "your-po-token"
+    #   visitorData: "your-visitor-data"
+
+metrics:
+  prometheus:
+    enabled: false
+    endpoint: /metrics
+
+sentry:
+  dsn: ""
+  environment: ""
+
+logging:
+  file:
+    path: ./logs/
+
+  level:
+    root: INFO
+    lavalink: INFO
+
+  request:
+    enabled: true
+    includeClientInfo: true
+    includeHeaders: false
+    includeQueryString: true
+    includePayload: true
+    maxPayloadLength: 10000
+
+  logback:
+    rollingpolicy:
+      max-file-size: 1GB
+      max-history: 30
