@@ -42,13 +42,12 @@ plugins:
       - WEBEMBEDDED
       - ANDROID_VR
       - TV                # OAuth-compatible client (only matters if oauth is enabled)
-    # OAuth is OFF so Lavalink starts cleanly. If YouTube later fails with
-    # "requires login" / "All clients failed", set enabled: true, redeploy, then
-    # open the google.com/device link printed in the logs using a THROWAWAY account.
+    # OAuth is ON. The refresh token comes from the YOUTUBE_REFRESH_TOKEN variable
+    # in Railway, so it is never stored in this (public) repo.
     oauth:
       enabled: true
-      # refreshToken: "paste-token-here"
-      # skipInitialization: true
+      refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
+      skipInitialization: true
 
 metrics:
   prometheus:
