@@ -4,6 +4,7 @@ server:
 
 lavalink:
   plugins:
+    # Check https://github.com/lavalink-devs/youtube-source/releases and bump if newer exists
     - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
       snapshot: false
 
@@ -36,18 +37,24 @@ plugins:
     allowSearch: true
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
+    # Clients are tried in order. TV and TVHTML5EMBEDDED are the OAuth-capable ones, so they go first.
     clients:
+      - TV
+      - TVHTML5EMBEDDED
       - MUSIC
       - WEB
       - WEBEMBEDDED
       - ANDROID_VR
-      - TV                # OAuth-compatible client (only matters if oauth is enabled)
-    # OAuth is ON. The refresh token comes from the YOUTUBE_REFRESH_TOKEN variable
-    # in Railway, so it is never stored in this (public) repo.
+    # FIRST RUN: leave YOUTUBE_REFRESH_TOKEN unset and YOUTUBE_SKIP_OAUTH_INIT unset (defaults to false).
+    # Watch the LAVALINK service logs for the google.com/device link + code, sign in with a
+    # throwaway Google account, then set in Railway:
+    #   YOUTUBE_REFRESH_TOKEN=<token printed in the logs>
+    #   YOUTUBE_SKIP_OAUTH_INIT=true
+    # and redeploy. The token never lives in this (public) repo.
     oauth:
       enabled: true
       refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
-      skipInitialization: true
+      skipInitialization: ${YOUTUBE_SKIP_OAUTH_INIT:false}
 
 metrics:
   prometheus:
@@ -64,6 +71,7 @@ logging:
   level:
     root: INFO
     lavalink: INFO
+    dev.lavalink.youtube.http.YoutubeOauth2Handler: INFO   # shows the OAuth device code
   request:
     enabled: true
     includeClientInfo: true
