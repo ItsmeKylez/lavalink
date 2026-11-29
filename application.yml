@@ -1,0 +1,20 @@
+server:
+  port: 2333
+  address: 0.0.0.0
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:LATEST_VERSION"
+      snapshot: false
+  server:
+    sources:
+      youtube: false        # replaced by the plugin
+      soundcloud: true
+      bandcamp: true
+      twitch: true
+      vimeo: true
+      http: true
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    clients: [MUSIC, ANDROID_VR, WEB, WEBEMBEDDED]
