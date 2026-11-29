@@ -4,10 +4,9 @@ server:
 
 lavalink:
   plugins:
-    # Check https://github.com/lavalink-devs/youtube-source/releases and bump if newer exists
-    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
-      snapshot: false
-
+    - dependency: "dev.lavalink.youtube:youtube-plugin:f45bbb7aebfcbc1c553769e04af6cd43afa8b7c3"
+      repository: "https://maven.lavalink.dev/snapshots"
+      snapshot: true
   server:
     # Uses the LAVALINK_SERVER_PASSWORD variable from Railway (falls back to the default if unset)
     password: "${LAVALINK_SERVER_PASSWORD:youshallnotpass}"
