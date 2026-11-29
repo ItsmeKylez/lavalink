@@ -46,7 +46,7 @@ plugins:
     # "requires login" / "All clients failed", set enabled: true, redeploy, then
     # open the google.com/device link printed in the logs using a THROWAWAY account.
     oauth:
-      enabled: false
+      enabled: true
       # refreshToken: "paste-token-here"
       # skipInitialization: true
 
